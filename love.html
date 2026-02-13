@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will You Be My Valentine? ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #b91c1c;
+            /* Solid Deep Red */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            touch-action: manipulation;
+        }
+
+        .floating-asset {
+            position: absolute;
+            font-size: 50px;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+            z-index: 1;
+            opacity: 0.6;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+            }
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #no-btn {
+            transition: all 0.2s ease-out;
+            white-space: nowrap;
+        }
+
+        #yes-btn {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .shadow-glow {
+            text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Custom style for Rayan's name */
+        .name-style {
+            font-family: 'Pacifico', cursive;
+            color: #fef08a;
+            /* Light Yellow */
+            display: block;
+            /* Ensures it sits on its own line */
+            margin-top: 10px;
+            font-size: 1.2em;
+            /* Slightly larger than surrounding text */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="bg-container"></div>
+
+    <div class="content-layer">
+        <img id="main-gif"
+            src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2ZicG8waG05YXo5bmt2eGFoZzVqbmV4eGgxbW1xeG9qNml4eGZpOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif"
+            class="w-48 md:w-64 mx-auto mb-6 rounded-lg shadow-xl">
+
+        <h1 id="question" class="text-4xl md:text-6xl font-bold text-white mb-12 shadow-glow px-4 leading-tight">
+            Will you be my Valentine?
+
+        </h1>
+
+        <div class="flex flex-col md:flex-row justify-center items-center gap-8 min-h-[160px] relative px-4">
+            <button id="yes-btn"
+                class="bg-[#22c55e] text-white font-bold py-5 px-14 rounded-full shadow-2xl text-2xl z-20">
+                YES!
+            </button>
+            <button id="no-btn"
+                class="bg-[#ef4444] text-white font-bold py-5 px-14 rounded-full shadow-2xl text-2xl z-30">
+                No
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const mainGif = document.getElementById('main-gif');
+        const question = document.getElementById('question');
+        const bgContainer = document.getElementById('bg-container');
+
+        const noMessages = ["No", "Are you sure?", "Really?", "Think again!", "Last chance!", "YES is right there!"];
+        let messageIndex = 0;
+        let yesScale = 1;
+        let growthCount = 0;
+
+        function createFloatingAsset() {
+            const el = document.createElement('div');
+            el.classList.add('floating-asset');
+            const assets = ['❤️', '🌹', '💖', '💐'];
+            el.innerHTML = assets[Math.floor(Math.random() * assets.length)];
+            el.style.left = Math.random() * 90 + 'vw';
+            el.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            bgContainer.appendChild(el);
+            setTimeout(() => el.remove(), 7000);
+        }
+        setInterval(createFloatingAsset, 500);
+
+        function moveButton(e) {
+            if (e) e.preventDefault();
+            const padding = 40;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${Math.max(padding, Math.floor(Math.random() * maxX))}px`;
+            noBtn.style.top = `${Math.max(padding, Math.floor(Math.random() * maxY))}px`;
+
+            messageIndex = (messageIndex + 1) % noMessages.length;
+            noBtn.innerText = noMessages[messageIndex];
+
+            if (growthCount < 2) {
+                yesScale += 0.5;
+                yesBtn.style.transform = `scale(${yesScale})`;
+                growthCount++;
+            }
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton);
+
+        yesBtn.addEventListener('click', () => {
+            noBtn.style.display = 'none';
+            // Customizing the final message as well
+            question.innerHTML = "Yay! I Love You! <span class='name-style'></span>";
+
+
+
+            confetti({
+                particleCount: 200,
+                spread: 100,
+                origin: { y: 0.6 }
+            });
+        });
+    </script>
+</body>
+
+</html>
